@@ -27,10 +27,40 @@
 <dd><p>Play audio only. This can also be set in the config file with <strong>is_audio_only</strong>.</p>
 </dd>
 <dt><strong>-f</strong>, <strong>--formats</strong></dt>
-<dd><p>Show available formats before proceeding. This can also be set in the config file with <strong>video_pref</strong>.</p>
+<dd><p>Show available formats before proceeding.</p>
+</dd>
+<dt><strong>--format-selection=<em>screen</em></strong></dt>
+<dd><p>The format selection screen type to use.</p>
+</dd>
+</dl>
+<blockquote>
+<p>Types:</p>
+<blockquote>
+<dl>
+<dt><em>normal</em></dt>
+<dd>
+</dd>
+<dt><em>simple</em></dt>
+<dd>
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+<blockquote>
+<p>This can also be set in the config file with <strong>format_selection_screen</strong>.</p>
+</blockquote>
+<dl>
+<dt><strong>--format-sort=<em>sort</em></strong></dt>
+<dd><p>The --format-sort to use in ytdl. This can also be set in the config file with <strong>format_selection_sort</strong>.</p>
 </dd>
 <dt><strong>--video-pref=pref</strong></dt>
 <dd><p>Set the ytdl video format to pref. This can also be set in the config file with <strong>video_pref</strong>.</p>
+</dd>
+<dt><strong>--audio-pref=pref</strong></dt>
+<dd><p>Set the ytdl audio format to pref. This can also be set in the config file with <strong>audio_pref</strong>.</p>
+</dd>
+<dt><strong>--ytdl-pref=pref</strong></dt>
+<dd><p>Set the ytdl format to pref. This can also be set in the config file with <strong>ytdl_pref</strong>.</p>
 </dd>
 <dt><strong>--detach</strong></dt>
 <dd><p>Detach the video player from the terminal. This can also be set in the config file with <strong>is_detach</strong>.</p>
@@ -38,11 +68,11 @@
 <dt><strong>--url-handler=handler</strong></dt>
 <dd><p>The function/program to use as a url handler. This can also be set in the config file with <strong>url_handler</strong>.</p>
 </dd>
-<dt><strong>-I</strong> option</dt>
+<dt><strong>-I</strong><em> option</em></dt>
 <dd><p>Instead of playing the selected videos, get information about them in the selected format. The available options are:</p>
 <dl>
 <dt><em>L</em>|<em>l</em>|<em>link</em></dt>
-<dd><p>Print the URL of the selected videos.</p>
+<dd><p>Prints the URL of the selected videos.</p>
 </dd>
 <dt><em>VJ</em>|<em>vj</em>|<em>video-json</em></dt>
 <dd><p>Prints the json of the selected videos.</p>
@@ -50,7 +80,7 @@
 <dt><em>J</em>|<em>j</em>|<em>json</em></dt>
 <dd><p>Prints the json of all the videos in the search results.</p>
 </dd>
-<dt>F<em>|</em>f<em>|</em>format</dt>
+<dt><em>F</em>|<em>f</em>|<em>format</em></dt>
 <dd><p>Prints the video format being used.</p>
 </dd>
 <dt><em>R</em>|<em>r</em>|<em>raw</em></dt>
@@ -58,13 +88,14 @@
 </dd>
 </dl>
 </dd>
-</dl>
-<dl>
 <dt><strong>-L</strong></dt>
 <dd><p>Alias for -I L</p>
 </dd>
-<dt><strong>--info-print-exit=<em>number</em></strong></dt>
-<dd><p>Whether or not to exit after printing info requested with -I or -L. This can also be set in the config file with <strong>exit_on_info_to_print</strong>.</p>
+<dt><strong>--info-action=Iaction</strong></dt>
+<dd><p>The action to do when --info-wait is 1. <strong>info_wait_action</strong>.</p>
+</dd>
+<dt><strong>--info-wait=<em>number</em></strong></dt>
+<dd><p>Whether or not to wait after printing info requested with -I or -L. This can also be set in the config file with <strong>info_wait</strong>.</p>
 </dd>
 </dl>
 </blockquote>
@@ -80,34 +111,38 @@
 <dt><strong>-t</strong>, <strong>--show-thumbnails</strong></dt>
 <dd><p>Show thumbnails. Doesn't work with <strong>-D</strong> or <strong>-H</strong>. This can also be set in the config file with <strong>show_thumbnails</strong>.</p>
 </dd>
+<dt><strong>--skip-thumb-download</strong></dt>
+<dd><p>Whether or not to skip the thumbnail download. This is used if you want to not have thumbnails, or use custom thumbnails in $YTFZF_CUSTOM_THUMBNAILS_DIR.<br />
+For more info see CUSTOM THUMBNAILS in ytfzf(5)<br />
+This can also be set in the config file with <strong>skip_thumb_download</strong>.</p>
+</dd>
 <dt><strong>--notify-playing</strong></dt>
 <dd><p>Show notifications when a video is about to be played. This can also be set in the config file with <strong>notify_playing</strong>.</p>
 </dd>
-</dl>
-<p><strong>--preview-side=side</strong></p>
-<blockquote>
-<p>The preview side in fzf. .PP Options:</p>
-<blockquote>
-<p><em>left</em></p>
-<p><em>right</em></p>
-<p><em>up</em></p>
-<p><em>down</em></p>
-</blockquote>
-<p>This can also be changed in the config file with <strong>fzf_preview_side</strong>.</p>
-</blockquote>
+<dt><strong>--preview-side=side</strong></dt>
+<dd><p>The preview side in fzf.<br />
+Options:</p>
 <dl>
-<dt><strong>--fzf-opts=opts</strong></dt>
-<dd><p>Opts to use for the non-thumbnail interface. This can also be changed in the config file with <strong>fzf_opts</strong>.</p>
+<dt><em>left</em></dt>
+<dd>
 </dd>
-<dt><strong>--fzf-thumbnail-opts=opts</strong></dt>
-<dd><p>Opts to use for the thumbnail interface. This can also be changed in the config file with <strong>fzf_thumbnail_opts</strong>.</p>
+<dt><em>right</em></dt>
+<dd>
+</dd>
+<dt><em>up</em></dt>
+<dd>
+</dd>
+<dt><em>down</em></dt>
+<dd>
 </dd>
 </dl>
-<p><strong>--thumb-viewer=program</strong></p>
-<blockquote>
-<p>Use program for displaying thumbnails.</p>
-<p>Bulitin programs:</p>
-<blockquote>
+</dd>
+</dl>
+<p>This can also be changed in the config file with <strong>fzf_preview_side</strong>.</p>
+<dl>
+<dt><strong>--thumb-viewer=program</strong></dt>
+<dd><p>Use program for displaying thumbnails.<br />
+Built-in programs:</p>
 <dl>
 <dt><em>chafa,</em>chafa-16,<em>chafa-tty</em></dt>
 <dd><p>chafa, chafa with 16 colors, chafa with 4 colors.</p>
@@ -115,22 +150,22 @@
 <dt><em>catimg,</em>catimg-256</dt>
 <dd><p>catimg, catimg with 256 colors.</p>
 </dd>
-<dt><em>display</em></dt>
-<dd><p>Imagemagick's display module.</p>
-</dd>
 <dt><em>w3m</em></dt>
 <dd><p>Uses a workaround to get w3m to work in fzf, may take up a lot of cpu.</p>
 </dd>
 <dt><em>imv</em></dt>
 <dd><p>Good with tiling window managers</p>
 </dd>
+<dt><em>kitty</em></dt>
+<dd><p>For the kitty terminal.</p>
+</dd>
 <dt><em>&lt;custom&gt;</em></dt>
 <dd><p>Additional viewers can be put into $YTFZF_THUMBNAIL_VIEWERS_DIR.</p>
 </dd>
 </dl>
-</blockquote>
+</dd>
+</dl>
 <p>This can also be changed in the config file with <strong>thumbnail_viewer</strong>.</p>
-</blockquote>
 <dl>
 <dt><strong>-D</strong>, <strong>--external-menu</strong></dt>
 <dd><p>Use an external menu instead of fzf. The default is <em>dmenu</em>. This can also be set in the config file with <strong>interface="ext"</strong>.</p>
@@ -139,57 +174,77 @@
 <dd><p>Use a custom interface script, which would be in $YTFZF_CUSTOM_INTERFACES_DIR. This can also be set in the config file with <strong>interface</strong>.</p>
 </dd>
 <dt><strong>--sort</strong></dt>
-<dd><p>Sorts videos (after scraping) by upload date. This can also be set in the config file with <strong>is_sort</strong>.</p>
+<dd><p>Sorts videos (after scraping) by upload date.</p>
 </dd>
 <dt><strong>--sort-name=name</strong></dt>
 <dd><p>Calls a function set in $YTFZF_CONFIG_FILE. Or sources a script in $YTFZF_SORT_NAMES_DIR (if it exists). See SORT NAMES in ytfzf(5) for more information.</p>
 </dd>
+<dt><strong>--fancy-subs</strong></dt>
+<dd><p>Whether or not to have a separator between each subscription. When this option is used it automatically disbables --sort as it will mess up this option.<br />
+This can also be set in the config file with <strong>fancy_subs</strong>.</p>
+</dd>
+<dt><strong>--disable-back</strong></dt>
+<dd><p>Whether or not to disable the back button in submenus.<br />
+This can also be set in the config file with <strong>enable_back_button</strong>.</p>
+</dd>
+<dt><strong>--disable-submenus</strong></dt>
+<dd><p>Whether or not to disable submenus.<br />
+Submenus are the menus that happen after a playlist or channel (currently only supported by youtube/invidious) is selected<br />
+This can also be set in the config file with <strong>enable_submenus</strong>.</p>
+</dd>
+<dt><strong>--submenu-opts=opts</strong></dt>
+<dd><p>The opts to use in the submenu.<br />
+This can also be set in the config file with <strong>submenu_opts</strong>.</p>
+</dd>
+<dt><strong>--submenu-scraping-opts=opts</strong></dt>
+<dd><p>The opts to use for scraping in the submenu.<br />
+This can also be set in the config file with <strong>submenu_scraping_opts</strong>.</p>
+</dd>
 </dl>
-<p><strong>--fancy-subs</strong></p>
-<blockquote>
-<p>Whether or not to have a separator between each subscription. When this option is used it automatically disbables --sort as it will mess up this option.</p>
-<p>This can also be set in the config file with <strong>fancy_subs</strong>.</p>
-</blockquote>
-<p><strong>--disable-submenus</strong></p>
-<blockquote>
-<p>Whether or not to disable submenus.</p>
-<p>Submenus are the menus that happen after a playlist or channel (currently only supported by youtube/invidious) is selected</p>
-<p>This can also be set in the config file with <strong>enable_submenus</strong>.</p>
-</blockquote>
-<p><strong>--submenu-opts=opts</strong></p>
-<blockquote>
-<p>The opts to use in the submenu.</p>
-<p>This can also be set in the config file with <strong>submenu_opts</strong>.</p>
-</blockquote>
-<p><strong>--submenu-scraping-opts=opts</strong></p>
-<blockquote>
-<p>The opts to use for scraping in the submenu.</p>
-<p>This can also be set in the config file with <strong>submenu_scraping_opts</strong>.</p>
-</blockquote>
 </blockquote>
 <p>Auto selecting</p>
 <blockquote>
 <dl>
 <dt><strong>-a</strong>, <strong>--auto-select</strong></dt>
-<dd><p>Auto-play the first result,</p>
+<dd><p>Auto-play the first result.</p>
 </dd>
 <dt><strong>-A</strong>, <strong>--select-all</strong></dt>
 <dd><p>Select all results.</p>
 </dd>
 <dt><strong>-r</strong>, <strong>--random-select</strong></dt>
-<dd><p>Auto-play a random result,</p>
+<dd><p>Auto-play a random result.</p>
 </dd>
-<dt><strong>-n</strong>, <strong>--link-count=<em>number</em></strong></dt>
+<dt><strong>-S</strong> <em>sed address</em><strong>, </strong>--select=<em>sed address</em></dt>
+<dd><p>Auto-play a specific video.</p>
+</dd>
+</dl>
+<blockquote>
+<p>Examples:</p>
+<blockquote>
+<dl>
+<dt><em>2</em></dt>
+<dd><p>Select the second video</p>
+</dd>
+<dt><em>$</em></dt>
+<dd><p>Select the last video</p>
+</dd>
+<dt><em>/^h/</em></dt>
+<dd><p>Select all videos starting with h</p>
+</dd>
+</dl>
+</blockquote>
+</blockquote>
+<dl>
+<dt><strong>-n</strong> <em>number</em><strong>, </strong>--link-count=<em>number</em></dt>
 <dd><p>The <em>number</em> of videos to select with <strong>-a</strong> or <strong>-r</strong>.</p>
 </dd>
 </dl>
 </blockquote>
 <p>Scrapers</p>
 <blockquote>
-<p><strong>-c</strong> scrapers<strong>, </strong>--scrape=scrapers</p>
-<blockquote>
-<p>Set which scraper to use. Multiple scrapers can be separated by , The currently supported builtin scrapers are:</p>
-<blockquote>
+<dl>
+<dt><strong>-c</strong><em> scrapers</em><strong>, </strong><em>--scrape=scrapers</em></dt>
+<dd><p>Set which scraper to use. Multiple scrapers can be separated by comma (,). The currently supported builtin scrapers are:</p>
 <dl>
 <dt><em>youtube</em>|<em>Y</em></dt>
 <dd><p>Scrapes invidious' api with a search query</p>
@@ -198,27 +253,17 @@
 <dd><p>Scrapes a youtube channel with youtube</p>
 </dd>
 <dt><em>invidious-channel</em></dt>
-<dd><p>Scrapes a youtube channel with $invidious_instance</p>
+<dd><p>Scrapes a youtube channel with $invidious_instance<br />
+When this scrape is active the search query is the link to a channel.</p>
 </dd>
-</dl>
-<p>When this scrape is active the search query is the link to a channel.</p>
-<dl>
 <dt><em>youtube-playlist</em>|<em>invidious-playlist</em></dt>
-<dd><p>Scrapes a youtube playlist</p>
+<dd><p>Scrapes a youtube playlist<br />
+When this scrape is active the search query is the link to a playlist.</p>
 </dd>
-</dl>
-<p>When this scrape is active the search query is the link to a playlist.</p>
-<dl>
 <dt><em>youtube-trending</em>|<em>T</em></dt>
-<dd><p>Scrapes invidious' api to get youtube trending.</p>
-</dd>
-</dl>
-<blockquote>
-<p>When this scrape is active the search query is the tab of trending to scrape.</p>
-</blockquote>
-<blockquote>
-<p>Tabs:</p>
-<blockquote>
+<dd><p>Scrapes invidious' api to get youtube trending.<br />
+When this scrape is active the search query is the tab of trending to scrape.<br />
+Tabs:</p>
 <dl>
 <dt><em>gaming</em></dt>
 <dd>
@@ -230,11 +275,12 @@
 <dd>
 </dd>
 </dl>
-</blockquote>
-</blockquote>
-<dl>
+</dd>
 <dt><em>youtube-subscriptions</em>|<em>S</em>|<em>SI</em></dt>
-<dd><p><em>SI</em> scrapes invidious for channels instead of youtube</p>
+<dd><p><em>SI</em> Scrapes invidious for channels instead of youtube. Scraping youtube may result in rate limiting.</p>
+</dd>
+<dt><em>scrape-list</em>|<em>SL</em></dt>
+<dd><p>uses your $YTFZF_SCRAPELIST_FILE as scrape and search input. See "scrape lists" ytfzf(5) for more information.</p>
 </dd>
 <dt><em>peertube</em>|<em>P</em></dt>
 <dd>
@@ -248,18 +294,25 @@
 <dt><em>url</em>|<em>U</em></dt>
 <dd><p>Opens the url in the video player and exits</p>
 </dd>
+<dt><em>comments</em></dt>
+<dd><p>Scrapes the comments of a video link from youtube</p>
+</dd>
 </dl>
-</blockquote>
-<p><strong>-H</strong>, <strong>--history</strong></p>
-<blockquote>
-<p>Alias for -c H.</p>
-</blockquote>
-<dl>
+</dd>
+<dt><strong>-H</strong>, <strong>--history</strong></dt>
+<dd><p>Alias for -c H.<br />
+Scrapes history file.</p>
+</dd>
 <dt><strong>--scrape+=scrapers</strong></dt>
 <dd><p>Same as -c, but keeps the default scrape as well.</p>
 </dd>
 <dt><strong>--scraper-=scrapers</strong></dt>
 <dd><p>Removes scraper from list of scrapers to use</p>
+</dd>
+<dt><strong>--multi-search</strong></dt>
+<dd><p>Whether or not to use multi search.<br />
+To use multi search, seperate each search with a comma, this works well when using multiple scrapers.<br />
+This can also be set in the config file with <strong>multi_search</strong>.</p>
 </dd>
 <dt><strong>--force-youtube</strong></dt>
 <dd><p>When using the <em>youtube</em> scraper, convert the invidious links to youtube links before playing/downloading.</p>
@@ -274,35 +327,27 @@
 <dd><p>Use an external menu instead of fzf. The default is <em>dmenu</em>. This can also be set in the config file with <strong>is_ext_menu</strong>.</p>
 </dd>
 <dt><strong>--pages=amount</strong></dt>
-<dd><p>Amount of pages to scrape on youtube/invidious. This can also be set in the config file with <strong>pages_to_scrape</strong>.</p>
+<dd><p>Amount of pages to scrape on youtube/invidious, and the comments scraper. This can also be set in the config file with <strong>pages_to_scrape</strong>.</p>
 </dd>
-</dl>
-<p><strong>--max-threads=amount</strong></p>
-<blockquote>
-<p>Amount of threads that can be used to scrape youtube search, playlists, and channels. (this does not apply to the subscription scraper).</p>
-<p>This can also be set in the config file with <strong>max_thread_count</strong>.</p>
-</blockquote>
-<p><strong>--single-threaded</strong></p>
-<blockquote>
-<p>Set the max_thread_count to 1, this has the same effect as making everything single threaded. (this does not apply to the subscription scraper).</p>
-<p>This can also bet set in the config file with <strong>max_thread_count=1</strong>.</p>
-</blockquote>
-<dl>
+<dt><strong>--max-threads=amount</strong></dt>
+<dd><p>Amount of threads that can be used to scrape youtube search, playlists, and channels. (this does not apply to the subscription scraper).<br />
+This can also be set in the config file with <strong>max_thread_count</strong>.</p>
+</dd>
+<dt><strong>--single-threaded</strong></dt>
+<dd><p>Set the max_thread_count to 1, this has the same effect as making everything single threaded. (this does not apply to the subscription scraper).<br />
+This can also bet set in the config file with <strong>max_thread_count=1</strong>.</p>
+</dd>
 <dt><strong>--odysee-video-count=amount</strong></dt>
 <dd><p>Amount of videos to scrape on odysee. This can also be set in the config file with <strong>odysee_video_search_count</strong>.</p>
 </dd>
-</dl>
-<p><strong>--nsfw</strong></p>
-<blockquote>
-<p>Whether or not to search for nsfw videos.</p>
-<p>Only works with odysee/O This can also be set in the config file with <strong>nsfw</strong>.</p>
-</blockquote>
-<p><strong>--sort-by=sort</strong></p>
-<blockquote>
-<p>Works with youtube/Y and odysee/O.</p>
-<p>To use a different sort for each scrape, use a "," to separate the sorts.</p>
-<p>As apposed to --sort, this happens during the serach, not after. Results should sort by:</p>
-<blockquote>
+<dt><strong>--nsfw</strong></dt>
+<dd><p>Whether or not to search for nsfw videos.<br />
+Only works with odysee/O This can also be set in the config file with <strong>nsfw</strong>.</p>
+</dd>
+<dt><strong>--sort-by=sort</strong></dt>
+<dd><p>Works with youtube/Y and odysee/O.<br />
+To use a different sort for each scrape, use comma (,) to separate the sorts.<br />
+As apposed to --sort, this happens during the search, not after. Results should sort by:</p>
 <dl>
 <dt><em>relevance</em></dt>
 <dd>
@@ -320,15 +365,11 @@
 <dd>
 </dd>
 </dl>
-</blockquote>
-<p>This can also be set in the config file with <strong>search_sort_by</strong>.</p>
-</blockquote>
-<p><strong>--upload-date=time-frame</strong></p>
-<blockquote>
-<p>Works with, youtube/Y and odysee/O</p>
-<p>To use a different sort for each scrape, use a "," to separate the dates.</p>
-<p>Search for videos within the last:</p>
-<blockquote>
+</dd>
+<dt><strong>--upload-date=time-frame</strong></dt>
+<dd><p>Works with youtube/Y and odysee/O<br />
+To use a different sort for each scrape, use comma (,) to separate the dates.<br />
+Search for videos within the last:</p>
 <dl>
 <dt><em>hour</em></dt>
 <dd>
@@ -346,10 +387,7 @@
 <dd>
 </dd>
 </dl>
-</blockquote>
-<p>This can also be set in the config file with <strong>search_upload_date</strong>.</p>
-</blockquote>
-<dl>
+</dd>
 <dt><strong>--video-duration=duration</strong></dt>
 <dd><p>Whether or not to search for long or short videos. Possible options:</p>
 <dl>
@@ -361,11 +399,6 @@
 </dd>
 </dl>
 </dd>
-</dl>
-<blockquote>
-<p>This can also be set in the config file with <strong>search_video_duration</strong>.</p>
-</blockquote>
-<dl>
 <dt><strong>--type=type</strong></dt>
 <dd><p>The type of results to get.</p>
 <dl>
@@ -383,12 +416,7 @@
 </dd>
 </dl>
 </dd>
-</dl>
-<blockquote>
-<p>This can also be set in the config file with <strong>search_result_type</strong>.</p>
-</blockquote>
-<dl>
-<dt><strong>--thumbnail-quality=</strong>quality</dt>
+<dt><strong>--thumbnail-quality=</strong><em>quality</em></dt>
 <dd><p>Select the quality of the thumbnails. Available options:</p>
 <dl>
 <dt><em>maxres</em></dt>
@@ -400,13 +428,13 @@
 <dt><em>sddefault</em></dt>
 <dd>
 </dd>
-<dt><em>high</em></dt>
+<dt><em>high</em> (default)</dt>
 <dd>
 </dd>
 <dt><em>medium</em></dt>
 <dd>
 </dd>
-<dt><em>default</em> (default)</dt>
+<dt><em>default</em></dt>
 <dd>
 </dd>
 <dt><em>start</em></dt>
@@ -420,11 +448,6 @@
 </dd>
 </dl>
 </dd>
-</dl>
-<blockquote>
-<p>This can also be set in the config file with <strong>thumbnail_quality</strong>.</p>
-</blockquote>
-<dl>
 <dt><strong>--features=features</strong></dt>
 <dd><p>The features to have on a video (comma separated).</p>
 <dl>
@@ -457,15 +480,11 @@
 </dd>
 </dl>
 </dd>
+<dt><strong>--region</strong></dt>
+<dd><p>The region (country code) to search.<br />
+Supported by the scrapes youtube/Y and youtube-trending/T</p>
+</dd>
 </dl>
-<blockquote>
-<p>This can also be set in the config file with <strong>search_result_features</strong>.</p>
-</blockquote>
-<p><strong>--region</strong></p>
-<blockquote>
-<p>The region (country code) to search.</p>
-<p>Supported by the scrapes youtube/Y, and youtube-trending/T</p>
-</blockquote>
 </blockquote>
 <p>Miscelanious</p>
 <blockquote>
@@ -473,27 +492,27 @@
 <dt><strong>--channel-link=link</strong></dt>
 <dd><p>Converts channel links from 'https://youtube.com/c/name' to 'https://youtube.com/channel/id'</p>
 </dd>
-</dl>
-<p><strong>-x</strong>, <strong>--history-clear=&lt;search|watch&gt;</strong></p>
-<blockquote>
-<p>Clear search and watch history (if -x or --history-clear is used)</p>
-<p>To specify either search or watch history use --history-clear=&lt;search|watch&gt;</p>
-</blockquote>
-<dl>
+<dt><strong>-q</strong></dt>
+<dd><p>Use search history instead of a search. This can also be set in the config file with <strong>use_search_hist</strong>.</p>
+</dd>
+<dt><strong>-x</strong>, <strong>--history-clear=&lt;search|watch&gt;</strong></dt>
+<dd><p>Clear search and watch history (if -x or --history-clear is used)<br />
+To specify either search or watch history use --history-clear=&lt;search|watch&gt;</p>
+</dd>
 <dt><strong>--keep-cache</strong></dt>
 <dd><p>Whether or not to keep cache after <em>ytfzf</em> exists. This can also be set in the config file with <strong>keep_cache</strong>.</p>
 </dd>
-<dt><strong>--ytdl-opts=</strong>option</dt>
+<dt><strong>--ytdl-opts=</strong><em>option</em></dt>
 <dd><p>Pass command-line options to youtube-dl when downloading.</p>
-<p>example: <strong>--ytdl-opts=</strong><em>'-o ~/Videos/%(title)s.%(ext)s'</em></p>
 </dd>
 </dl>
-<p><strong>--ytdl-path=</strong>path</p>
-<blockquote>
-<p>Specify the path to youtube-dl or a fork of youtube-dl for downloading.</p>
-<p>This can also be set in the config file with <strong>ytdl_path</strong>.</p>
-</blockquote>
-</blockquote>
+<pre><code>example: --ytdl-opts=&#39;-o ~/Videos/%(title)s.%(ext)s&#39;</code></pre>
+<dl>
+<dt><strong>--ytdl-path=</strong><em>path</em></dt>
+<dd><p>Specify the path to youtube-dl or a fork of youtube-dl for downloading.<br />
+This can also be set in the config file with <strong>ytdl_path</strong>.</p>
+</dd>
+</dl>
 </blockquote>
 <h1>CONFIGURATION</h1>
 <p>The default behaviour of <strong>ytfzf</strong> can be changed by modifying the config file. See <strong>ytfzf</strong>(5) for more information.</p>
@@ -508,6 +527,9 @@
 <dt><strong>$YTFZF_SUBSCRIPTIONS_FILE</strong></dt>
 <dd><p>The subscriptions file to use. The deafult is <em>$YTFZF_CONFIG_DIR/subscriptions</em></p>
 </dd>
+<dt><strong>$YTFZF_SCRAPELIST_FILE</strong></dt>
+<dd><p>The scrapelist file to use. The default is <em>$YTFZF_CONFIG_DIR/scrapelist</em></p>
+</dd>
 <dt><strong>$YTFZF_THUMBNAIL_VIEWERS_DIR</strong></dt>
 <dd><p>The directory to keep additional thumbnail viewers. The default is <em>$YTFZF_CONFIG_DIR/thumbnail-viewers</em></p>
 </dd>
@@ -519,6 +541,12 @@
 </dd>
 <dt><strong>$YTFZF_SORT_NAMES_DIR</strong></dt>
 <dd><p>The directory to store custom sort-name scripts in the default is <em>$YTFZF_CONFIG_DIR/sort-names</em></p>
+</dd>
+<dt><strong>$YTFZF_URL_HANDLERS_DIR</strong></dt>
+<dd><p>The directory to store custom url handlers in the default is <em>$YTFZF_CONFIG_DIR/url-handlers</em></p>
+</dd>
+<dt><strong>$YTFZF_CUSTOM_THUMBNAILS_DIR</strong></dt>
+<dd><p>The directory to store custom thumbnails the default is <em>$YTFZF_CONFIG_DIR/thumbnails</em></p>
 </dd>
 <dt><strong>$cache_dir</strong></dt>
 <dd><p>The directory to store cache the default is <em>$XDG_CACHE_HOME/ytfzf (or $HOME/.cache/ytfzf)</em></p>
@@ -540,12 +568,13 @@
 </dd>
 </dl>
 <h1>CACHE</h1>
-<p>Each instance of ytfzf has it's own directory in $cache_dir.</p>
-<p>The structure of $cache_dir looks like this: (&lt;&gt; represents a placeholder, ? means optional)</p>
+<p>Each instance of ytfzf has its own directory in $cache_dir.<br />
+The structure of $cache_dir looks like this: (&lt;&gt; represents a placeholder, ? means optional)</p>
 <blockquote>
 <pre><code>$cache_dir
 | -- watch_hist
 | -- &lt;search&gt;-&lt;pid&gt;
+|  | -- post-scrape
 |  | -- &lt;submenu-search&gt;-&lt;submenu-pid&gt;?
 |  | -- thumbnails?
 |  | -- tmp
@@ -563,15 +592,15 @@
 <dt><em>watch_hist</em></dt>
 <dd><p>The watch history file.</p>
 </dd>
-</dl>
-<p><em>&lt;search&gt;-&lt;pid&gt;</em></p>
-<blockquote>
-<p>An instance's parent folder.</p>
-<p>If no search was given, it instead uses the name "SCRAPE-&lt;scrape&gt;-&lt;pid&gt;"</p>
-</blockquote>
-<dl>
+<dt><em>&lt;search&gt;-&lt;pid&gt;</em></dt>
+<dd><p>An instance's parent folder.<br />
+If no search was given it uses the name "SCRAPE-&lt;scrape&gt;-&lt;pid&gt;" instead.</p>
+</dd>
+<dt><em>post-scrape</em></dt>
+<dd><p>A folder that contains files relating to the scraping of a selected result.</p>
+</dd>
 <dt><em>&lt;submenu-search&gt;-&lt;submenu-pid&gt;</em></dt>
-<dd><p>Created when a submenu is opened (eg: when a channel/playlist is selected)</p>
+<dd><p>Created when a submenu is opened (eg: when a channel/playlist is selected).</p>
 </dd>
 <dt><em>submenu</em></dt>
 <dd><p>The folder to hold information about the submenu, all subitems are the same as the parent equivelent.</p>
@@ -592,7 +621,7 @@
 <dd><p>The json scraped from a website.</p>
 </dd>
 <dt><em>menu_keypress</em></dt>
-<dd><p>The key pressed in fzf</p>
+<dd><p>The key pressed in fzf.</p>
 </dd>
 <dt><em>submenu.json</em></dt>
 <dd><p>A temp json file used to store the video_json of links to be put into the submenu.</p>
@@ -600,20 +629,19 @@
 <dt><em>ids</em></dt>
 <dd><p>The file that stores the id of each selected video.</p>
 </dd>
+<dt><em>videos_json</em></dt>
+<dd><p>The file that stores a json of all videos displayed in fzf.<br />
+This file is very helpful for making playlists as it is in the same format.</p>
+</dd>
 </dl>
-<p><em>videos_json</em></p>
-<blockquote>
-<p>The file that stores a json of all videos displayed in fzf.</p>
-<p>This file is very helpful for making playlists as it is in the same format.</p>
-</blockquote>
 </blockquote>
 <h1>AUTHOR</h1>
-<p>Originally written by pystardust. &lt;<em>https://github.com/pystardust</em>&gt;</p>
+<p>Originally written by pystardust. <em>&lt;</em>https://github.com/pystardust<em>&gt;</em></p>
 <h1>BUGS</h1>
-<p>Report bugs on github &lt;<em>https://github.com/pystardust/ytfzf/issues</em>&gt;</p>
+<p>Report bugs on github <em>&lt;</em>https://github.com/pystardust/ytfzf/issues<em>&gt;</em></p>
 <h1>SEE ALSO</h1>
 <p><strong>ytfzf</strong>(5) <strong>youtube-dl</strong>(1), <strong>fzf</strong>(1) <strong>dmenu</strong>(1)</p>
 <h1>COPYRIGHT</h1>
 <p><strong>ytfzf</strong> is free software: you can redistribute it and/or modify it under the terms of the <em>GNU General Public License version 3</em> as published by the Free Software Foundation.</p>
-<p><strong>ytfzf</strong> is distributed in the hope that it will be useful,but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</p>
-<p>You should have received a copy of the GNU General Public License along with <strong>ytfzf</strong>. If not, see &lt;<em>https://www.gnu.org/licenses/</em>&gt;.</p>
+<p><strong>ytfzf</strong> is distributed in the hope that it will be useful but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</p>
+<p>You should have received a copy of the GNU General Public License along with <strong>ytfzf</strong>. If not, see <em>&lt;</em>https://www.gnu.org/licenses/<em>&gt;.</em></p>
