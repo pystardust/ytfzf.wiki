@@ -1,5 +1,5 @@
 Welcome to the wiki!
 
-For now, this wiki will only contain **ytfzf(1)** and **ytfzf(5)**, in case your man pager cannot read them.
+Not really sure what exactly should be here, so there are some manuals, and a tutorial for making this work well on Termux.
 
 Both **ytfzf(1)** and **ytfzf(5)** are written in html as to be easily viewed offline in a browser.
