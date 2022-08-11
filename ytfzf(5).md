@@ -88,6 +88,11 @@ funky things could happen<br />
 <p>Whether or not to only play audio.<br />
 <em>default:</em> 0</p>
 </dd>
+<dt>$<strong>is_fullscreen</strong></dt>
+<dd>
+<p>Whether or not to play in fullscreen mode.<br />
+<em>default:</em> 0</p>
+</dd>
 <dt>$<strong>url_handler</strong></dt>
 <dd>
 <p>The function/programs to handle the selected videos<br />
@@ -263,12 +268,6 @@ Valid options:</p>
 <dd>
 <p>Uses catimg with 256 colors</p>
 </dd>
-<dt><em>w3m</em></dt>
-<dd>
-<p>Uses a workaround to get w3m to work in fzf, may take up a lot of
-cpu, make sure $w3mimgdisplay_path is set to the path to
-w3mimgdisplay</p>
-</dd>
 <dt><em>mpv</em></dt>
 <dd>
 <p>Uses the mpv player to display the images<br />
@@ -294,11 +293,6 @@ Works well with tiling window managers.</p>
 </dd>
 </dl>
 <dl>
-<dt>$<strong>w3mimgdisplay_path</strong></dt>
-<dd>
-<p>Path to w3mimgdisplay<br />
-<em>default:</em> /usr/lib/w3m/w3mimgdisplay</p>
-</dd>
 <dt>$<strong>show_formats</strong></dt>
 <dd>
 <p>Whether or not to bring up the format selection menu.<br />
@@ -887,6 +881,15 @@ If <em>yt-dlp</em> is installed that will be preferred over
 <p>The char to use for long opts.<br />
 <em>default:</em> -</p>
 </dd>
+<dt>$<strong>YTFZF_CHECK_VARS_EXISTS</strong></dt>
+<dd>
+<p>Whether or not to check if variables in the environment already exist
+when setting default options.<br />
+This option can not be set in the config, it must be set in your startup
+shell with export, or before running ytfzf such as:
+<em>YTFZF_CHECK_VARS_EXISTS=0 ytfzf ...</em><br />
+<em>default:</em>1</p>
+</dd>
 </dl>
 </blockquote>
 <p>State<br />
@@ -897,10 +900,6 @@ user.</p>
 <dt>$<strong>__is_submenu</strong></dt>
 <dd>
 <p>Whether or not the script is in a submenu.</p>
-</dd>
-<dt>$<strong>__is_scrape_for_submenu</strong></dt>
-<dd>
-<p>Whether or not the script is scraping for a submenu.</p>
 </dd>
 <dt>$<strong>__is_fzf_preview</strong></dt>
 <dd>
@@ -1296,6 +1295,12 @@ This function sends a notification for the videos that are about to be played.
 
 
 This function takes an unknown amount of urls as arguments.
+
+post_scrape()
+This function happens after all scraping is complete
+
+post_scrape_&lt;extension-name&gt;()
+Same as post_scrape() but for each extension
 
 on_opt_parse()
 This function gets called after an option is parsed, and sets variables based the options passed into it.
