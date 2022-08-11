@@ -46,6 +46,11 @@ with <strong>is_download</strong>.</p>
 <p>Play audio only. This can also be set in the config file with
 <strong>is_audio_only</strong>.</p>
 </dd>
+<dt><strong>--fullscreen</strong></dt>
+<dd>
+<p>Tell the url handler to play in fullscreen mode. This can also be set
+in the config file with <strong>is_fullscreen</strong>.</p>
+</dd>
 <dt><strong>-f</strong>, <strong>--formats</strong></dt>
 <dd>
 <p>Show available formats before proceeding.</p>
@@ -236,11 +241,6 @@ Built-in programs:</p>
 <dt><em>catimg,</em>catimg-256</dt>
 <dd>
 <p>catimg, catimg with 256 colors.</p>
-</dd>
-<dt><em>w3m</em></dt>
-<dd>
-<p>Uses a workaround to get w3m to work in fzf, may take up a lot of
-cpu.</p>
 </dd>
 <dt><em>imv</em></dt>
 <dd>
@@ -792,6 +792,47 @@ file.</p>
 <p>The default behaviour of <strong>ytfzf</strong> can be changed by
 modifying the config file. See <strong>ytfzf</strong>(5) for more
 information.</p>
+<h1>ADDONS</h1>
+<p>There are a few types of addons,<br />
+<strong>interfaces (--interface)</strong><br />
+<strong>scrapers (-c)</strong><br />
+<strong>sort-names (--sort-name)</strong><br />
+<strong>thumbnail-viewers (--thumb-viewer)</strong><br />
+<strong>url-handlers (--url_handler)</strong><br />
+<strong>extensions (--ext)</strong></p>
+<p>To install an addon, place the addon in
+<em>$YTFZF_SYSTEM_ADDON_DIR/&lt;addon-type&gt;/addon-name</em></p>
+<p>To use an addon, use one of the options listed above, or add<br />
+<strong>load_interface &lt;interface&gt;</strong><br />
+<strong>scrape=&lt;scraper&gt;</strong><br />
+<strong>load_sort_name &lt;sort-name&gt;</strong><br />
+<strong>load_thumbnail_viewer &lt;viewer&gt;</strong><br />
+<strong>load_url_handler &lt;url-handler&gt;</strong><br />
+<strong>load_extension &lt;ext&gt;</strong><br />
+In your configuration file</p>
+<h1>EXIT CODES</h1>
+<dl>
+<dt><strong>0</strong></dt>
+<dd>
+<p>Success</p>
+</dd>
+<dt><strong>1</strong></dt>
+<dd>
+<p>General error</p>
+</dd>
+<dt><strong>2</strong></dt>
+<dd>
+<p>Invalid --option, option value, or configuration error.</p>
+</dd>
+<dt><strong>3</strong></dt>
+<dd>
+<p>Missing dependency</p>
+</dd>
+<dt><strong>5</strong></dt>
+<dd>
+<p>Empty search</p>
+</dd>
+</dl>
 <h1>ENVIRONMENT</h1>
 <dl>
 <dt><strong>$YTFZF_CONFIG_DIR</strong></dt>
@@ -849,14 +890,15 @@ information.</p>
 <p>The directory to store extensions the default is
 <em>$YTFZF_CONFIG_DIR/extensions</em></p>
 </dd>
-</dl>
-<dl>
 <dt><strong>$YTFZF_SYSTEM_ADDON_DIR</strong></dt>
 <dd>
 <p>The directory to store system installed addons. The default may vary
-depending on how you installed ytfzf. <strong>$cache_dir</strong> The
-directory to store cache the default is <em>$XDG_CACHE_HOME/ytfzf (or
-$HOME/.cache/ytfzf)</em></p>
+depending on how you installed ytfzf.</p>
+</dd>
+<dt><strong>$YTFZF_CHECK_VARS_EXISTS</strong></dt>
+<dd>
+<p>Whether or not to check if variables are set in the environment
+before setting default values. The default is <em>1</em></p>
 </dd>
 </dl>
 <h1>FILES</h1>
@@ -873,10 +915,6 @@ also be used as the config in submenus</p>
 <dt><em>~/.config/ytfzf/subscriptions</em></dt>
 <dd>
 <p>The subscriptions file.</p>
-</dd>
-<dt><em>~/.cache/ytfzf/watch_hist</em></dt>
-<dd>
-<p>Watch history (if $enable_hist is 1)</p>
 </dd>
 </dl>
 <h1>CACHE</h1>
@@ -895,8 +933,10 @@ placeholder, ? means optional)</p>
 |  |  | -- curl_config
 |  |  | -- &lt;scrape&gt;.html
 |  |  | -- &lt;scrape&gt;.json
+|  |  | -- &lt;scrape&gt;.json.final
 |  |  | -- menu_keypress
-|  |  | -- submenu.json?
+|  |  | -- all-ids.list
+|  |  | -- downloaded-ids.list
 |  | -- ids
 |  | -- videos_json</code></pre>
 </blockquote>
@@ -950,9 +990,23 @@ curl.</p>
 <dd>
 <p>The json scraped from a website.</p>
 </dd>
+<dt><em>&lt;scrape&gt;.json.final</em></dt>
+<dd>
+<p>The final json scraped from a website. (Is used when multiple threads
+are used for scraping)</p>
+</dd>
 <dt><em>menu_keypress</em></dt>
 <dd>
 <p>The key pressed in fzf.</p>
+</dd>
+<dt><em>all-ids.json</em></dt>
+<dd>
+<p>File that contains all scraped ids. Mainly to compare against
+downloaded-ids.json</p>
+</dd>
+<dt><em>downloaded-ids.json</em></dt>
+<dd>
+<p>File that contains which thumbnails have been downloaded</p>
 </dd>
 <dt><em>ids</em></dt>
 <dd>
