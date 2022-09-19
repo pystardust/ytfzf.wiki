@@ -105,7 +105,7 @@ with <strong>ytdl_pref</strong>.</p>
 <p>Detach the video player from the terminal. This can also be set in
 the config file with <strong>is_detach</strong>.</p>
 </dd>
-<dt><strong>--url-handler=handler</strong></dt>
+<dt><strong>-u</strong>, <strong>--url-handler=handler</strong></dt>
 <dd>
 <p>The function/program to use as a url handler. This can also be set in
 the config file with <strong>url_handler</strong>.</p>
@@ -199,8 +199,9 @@ This can also be set in the config file with
 </dd>
 <dt><strong>--notify-playing</strong></dt>
 <dd>
-<p>Show notifications when a video is about to be played. This can also
-be set in the config file with <strong>notify_playing</strong>.</p>
+<p>Show notifications when a video is about to be played, and other
+notifications relating to playing videos. This can also be set in the
+config file with <strong>notify_playing</strong>.</p>
 </dd>
 <dt><strong>--preview-side=side</strong></dt>
 <dd>
@@ -274,7 +275,7 @@ Built-in programs:</p>
 This can also be set in the config file with
 <strong>interface="ext"</strong>.</p>
 </dd>
-<dt><strong>--interface=interface</strong></dt>
+<dt><strong>-i</strong>, <strong>--interface=interface</strong></dt>
 <dd>
 <p>Use a custom interface script, which would be in
 $YTFZF_CUSTOM_INTERFACES_DIR. This can also be set in the config file
@@ -468,6 +469,11 @@ Scraping youtube may result in rate limiting.</p>
 <dd>
 <p>Opens the url in the video player and exits</p>
 </dd>
+<dt><em>u</em></dt>
+<dd>
+<p>Treats the url as an item, and will open fzf, or the external
+menu.</p>
+</dd>
 <dt><em>comments</em></dt>
 <dd>
 <p>Scrapes the comments of a video link from youtube</p>
@@ -641,7 +647,8 @@ options:</p>
 </dd>
 </dl>
 </dd>
-<dt><strong>--thumbnail-quality=</strong><em>quality</em></dt>
+<dt><strong>-T</strong><em>,
+</em><strong>--thumbnail-quality=</strong><em>quality</em></dt>
 <dd>
 <p>Select the quality of the thumbnails. Available options:</p>
 <dl>
@@ -732,12 +739,17 @@ Supported by the scrapes youtube/Y and youtube-trending/T</p>
 </dd>
 </dl>
 </blockquote>
-<p>Miscelanious</p>
+<p>Miscellaneous</p>
 <blockquote>
 <dl>
 <dt><strong>--ii=instance</strong><em>,</em><strong>--invidious-instance=instance</strong></dt>
 <dd>
 <p>Use a different invidious instance.</p>
+</dd>
+<dt><strong>--rii</strong><em>,</em><strong>--refresh-inv-instance</strong></dt>
+<dd>
+<p>If this flag is provided, refresh instance cache with healthy
+instances using Invidious API</p>
 </dd>
 <dt><strong>--channel-link=link</strong></dt>
 <dd>
@@ -747,7 +759,35 @@ Supported by the scrapes youtube/Y and youtube-trending/T</p>
 <dt><strong>-q</strong></dt>
 <dd>
 <p>Use search history instead of a search. This can also be set in the
-config file with <strong>use_search_hist</strong>.</p>
+config file with <strong>search_source=hist</strong>.</p>
+</dd>
+<dt><strong>--search-source</strong></dt>
+<dd>
+<p>The source to use for the search query. Valid values include:</p>
+<dl>
+<dt>args</dt>
+<dd>
+<p>Use commandline arguments as the search (default)</p>
+</dd>
+<dt>prompt</dt>
+<dd>
+<p>Ask for a search via a prompt</p>
+</dd>
+<dt>hist</dt>
+<dd>
+<p>Use search history.</p>
+</dd>
+<dt>next</dt>
+<dd>
+<p>Used internally to use the next search in the list when
+<strong>multi_search</strong> is enabled.</p>
+</dd>
+<dt>fn-args</dt>
+<dd>
+<p>Used internally to use the function arguments passed to the function
+as the source.</p>
+</dd>
+</dl>
 </dd>
 <dt><strong>-x</strong>,
 <strong>--history-clear=&lt;search|watch&gt;</strong></dt>
@@ -776,7 +816,7 @@ downloading.<br />
 This can also be set in the config file with
 <strong>ytdl_path</strong>.</p>
 </dd>
-<dt><strong>--ext=extension</strong></dt>
+<dt><strong>-e</strong><em>, </em><strong>--ext=extension</strong></dt>
 <dd>
 <p>Load an extension.<br />
 You may also add <em>load_extension extension</em> to your config
