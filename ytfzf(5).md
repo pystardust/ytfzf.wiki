@@ -587,7 +587,11 @@ VIDEO JSON FORMAT</p>
 <dd>
 
 </dd>
-<dt><em>url</em>,</dt>
+<dt><em>url/U</em>,</dt>
+<dd>
+
+</dd>
+<dt><em>u</em>,</dt>
 <dd>
 
 </dd>
@@ -825,11 +829,36 @@ scrapers. <em>default:</em></p>
 <p>Whether or not to keep track of search history<br />
 <em>default:</em> 1</p>
 </dd>
-<dt>$<strong>use_search_hist</strong></dt>
+<dt>$<strong>search_source</strong></dt>
 <dd>
-<p>Whether or not to use search history instead of a search.<br />
-<em>default:</em> 0</p>
+<p>How to get the search query. The builtin values for this are:</p>
+<dl>
+<dt>args</dt>
+<dd>
+<p>Use commandline arguments as the search (default)</p>
 </dd>
+<dt>prompt</dt>
+<dd>
+<p>Ask for a search via a prompt</p>
+</dd>
+<dt>hist</dt>
+<dd>
+<p>Use search history.</p>
+</dd>
+<dt>next</dt>
+<dd>
+<p>Used internally to use the next search in the list when
+<strong>multi_search</strong> is enabled.</p>
+</dd>
+<dt>fn-args</dt>
+<dd>
+<p>Used internally to use the function arguments passed to the function
+as the source.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl>
 <dt>$<strong>log_level</strong></dt>
 <dd>
 <p>How much debug information to log.</p>
@@ -1182,6 +1211,53 @@ This function takes 1 argument, and takes input from stdin
 
 stdin: the items to choose from (separated by new lines)
 
+info_wait_prompt()
+The prompt to use when info_wait is enabled.
+
+
+This function takes no arguments.
+
+info_wait_prompt_ext()
+Same as info_wait_prompt() when -D is used.
+
+
+This function takes no arguments.
+
+info_wait_prompt_scripting()
+Same as info_wait_prompt() when -S, -a, or -A is used.
+
+
+This function takes no arguments.
+
+info_wait_prompt_wrapper()
+Call info_wait_prompt_&lt;interface_name&gt;
+
+
+This function takes no arguments.
+
+display_text()
+Print text to stdandard out.
+
+
+This function takes an unlimited number of arguments to print.
+
+display_text_ext()
+Print text to stdandard out.
+
+
+This function takes an unlimited number of arguments to print.
+
+display_text_scripting()
+Print text to stdandard out.
+
+
+This function takes an unlimited number of arguments to print.
+
+display_text_wrapper()
+Call display_text_&lt;interface_name&gt;
+
+
+This function takes an unlimited number of arguments to print.
 
 
 URL handlers
@@ -1252,12 +1328,12 @@ A function that happens after the url handler has finished playing.
 The point of this function is to clean up anything that the url handler did.
 
 after_close_url_handler
-A function that happens after the url handler has finished playing, and after 
+A function that happens after the url handler has finished playing, and after
 close_url_handler_&lt;name&gt;
 has happened.
 
 
-If 
+If
 is_detach
 is
 1
@@ -1289,6 +1365,19 @@ The search history file will be fed through stdin.
 
 Misc
 
+
+get_search_from_&lt;src&gt;()
+If search_source is set to &lt;src&gt; this function will be called.
+This function is expected to set the variable _search to a search query.
+
+
+This function takes no arguments.
+
+get_requested_info_&lt;name&gt;()
+If &lt;name&gt; is in info_to_print this function will be run.
+
+
+This function takes no arguments.
 
 handle_playing_notifications()
 This function sends a notification for the videos that are about to be played.
