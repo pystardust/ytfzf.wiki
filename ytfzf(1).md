@@ -46,11 +46,6 @@ with <strong>is_download</strong>.</p>
 <p>Play audio only. This can also be set in the config file with
 <strong>is_audio_only</strong>.</p>
 </dd>
-<dt><strong>--fullscreen</strong></dt>
-<dd>
-<p>Tell the url handler to play in fullscreen mode. This can also be set
-in the config file with <strong>is_fullscreen</strong>.</p>
-</dd>
 <dt><strong>-f</strong>, <strong>--formats</strong></dt>
 <dd>
 <p>Show available formats before proceeding.</p>
@@ -185,7 +180,7 @@ config file with <strong>search_again</strong>.</p>
 <dd>
 <p>Whether or not to download thumbnails asynchronously.<br />
 Downloading asynchronously will open the menu before all thumbnails are
-downloaded. This can also be set in the config fil with
+downloaded. This can also be set in the config file with
 <strong>async_thumbnails</strong>.</p>
 </dd>
 <dt><strong>--skip-thumb-download</strong></dt>
@@ -294,7 +289,7 @@ more information.</p>
 <dt><strong>--fancy-subs</strong></dt>
 <dd>
 <p>Whether or not to have a separator between each subscription. When
-this option is used it automatically disbables --sort as it will mess up
+this option is used it automatically disables --sort as it will mess up
 this option.<br />
 This can also be set in the config file with
 <strong>fancy_subs</strong>.</p>
@@ -751,6 +746,10 @@ Supported by the scrapes youtube/Y and youtube-trending/T</p>
 <p>If this flag is provided, refresh instance cache with healthy
 instances using Invidious API</p>
 </dd>
+<dt><strong>--available-inv-instances</strong></dt>
+<dd>
+<p>Prints the invidious instances that may be used and exits.</p>
+</dd>
 <dt><strong>--channel-link=link</strong></dt>
 <dd>
 <p>Converts channel links from 'https://youtube.com/c/name' to
@@ -807,7 +806,7 @@ also be set in the config file with <strong>keep_cache</strong>.</p>
 <p>Pass command-line options to youtube-dl when downloading.</p>
 </dd>
 </dl>
-<pre><code>example: --ytdl-opts=&#39;-o ~/Videos/%(title)s.%(ext)s&#39;</code></pre>
+<pre><code>example: --ytdl-opts=&quot;</code></pre>
 <dl>
 <dt><strong>--ytdl-path=</strong><em>path</em></dt>
 <dd>
@@ -825,6 +824,11 @@ file.</p>
 <dt><strong>--list-addons</strong></dt>
 <dd>
 <p>Lists all addons and exits.</p>
+</dd>
+<dt><strong>--thumbnail-log</strong></dt>
+<dd>
+<p>Sets the file to log thumbnail debug info to. This can also be set in
+the config file with <strong>thumbnail_debug_log</strong>.</p>
 </dd>
 </dl>
 </blockquote>
@@ -986,7 +990,7 @@ placeholder, ? means optional)</p>
 <dt><em>searches.lsit</em></dt>
 <dd>
 <p>A list of all searches<br />
-If --multi-search is enabled, each search is seperated by a new line</p>
+If --multi-search is enabled, each search is separated by a new line</p>
 </dd>
 <dt><em>watch_hist</em></dt>
 <dd>
@@ -1014,7 +1018,7 @@ selected).</p>
 </dd>
 <dt><em>tmp</em></dt>
 <dd>
-<p>Stores less importatnt temporarily used files.</p>
+<p>Stores less important temporarily used files.</p>
 </dd>
 <dt><em>curl_config</em></dt>
 <dd>
