@@ -18,6 +18,7 @@ as:</p>
 <blockquote>
 <pre><code>https://www.youtube.com/channel/UCtMVHI3AJD4Qk4hcbZnI9ZQ</code></pre>
 </blockquote>
+<p>Each link should be separated by a new line.</p>
 <p>If a channel appears similar to
 "https://www.youtube.com/c/SomeOrdinaryGamers", run<br />
 ytfzf
@@ -91,6 +92,8 @@ funky things could happen<br />
 <dt>$<strong>url_handler</strong></dt>
 <dd>
 <p>The function/programs to handle the selected videos<br />
+It is recommended to not set this variable directly, but rather to use
+the command load_url_handler<br />
 See URL handlers for a list of built-in url handlers <em>default:</em>
 multimedia_player</p>
 </dd>
@@ -186,6 +189,8 @@ to mpv. This can also be set in the config file with
 <dt>$<strong>interface</strong></dt>
 <dd>
 <p>The interface/menu to use.<br />
+It is recommended to not use this variable directly, instead use
+<strong>load_interface interface-name</strong><br />
 Valid options.</p>
 <dl>
 <dt><em>ext</em></dt>
@@ -241,6 +246,8 @@ Valid options:</p>
 <dt>$<strong>thumbnail_viewer</strong></dt>
 <dd>
 <p>The program to display images for thumbnail previews<br />
+It is recommended to not use this variable directly, instead use
+<strong>load_thumbnail_viewer viewer</strong><br />
 Valid options:</p>
 <dl>
 <dt><em>chafa</em></dt>
@@ -279,6 +286,11 @@ Works well with tiling window managers.</p>
 <dt><em>swayimg</em></dt>
 <dd>
 <p>Only works on the sway wayland compositor</p>
+</dd>
+<dt><em>swayimg-hyprland</em></dt>
+<dd>
+<p>Only works on the hyprland compositor. Uses swayimg to render
+images.</p>
 </dd>
 <dt><em>default:</em> ueberzug</dt>
 <dd>
@@ -476,18 +488,17 @@ stopped playing.<br />
 <p>The shortcut to make another search.<br />
 <em>default:</em> alt-s</p>
 </dd>
-<dt>$<strong>next_page_shortcut</strong></dt>
-<dd>
-<p>The shortcut to scrape the next page.<br />
-Currently only applies to the comments scrape. <em>default:</em>
-alt-p</p>
-</dd>
 <dt>$<strong>shortcut_binds</strong></dt>
 <dd>
 <p>The keys to listen for in fzf.<br />
-<em>default:</em>"<em>Enter,double-click,$next_page_shortcut,$download_shortcut,</em>
+<em>default:</em>"<em>Enter,double-click,$download_shortcut,</em>
 $video_shortcut,$detach_shortcut,$print_link_shortcut,$show_formats_shortcut,
 $info_shortcut,$search_again_shortcut,$custom_shortcut_binds"</p>
+</dd>
+<dt>next_page_action_shortcut</dt>
+<dd>
+<p>The shortcut to scrape the next page.<br />
+<em>default:</em> ctrl-p</p>
 </dd>
 <dt>$<strong>custom_shortcut_binds</strong></dt>
 <dd>
@@ -576,7 +587,7 @@ are:</p>
 
 </dd>
 </dl>
-<p>The search will be a path to a json file layed out as described in
+<p>The search will be a path to a json file laid out as described in
 VIDEO JSON FORMAT</p>
 <dl>
 <dt><em>history</em>,</dt>
@@ -911,6 +922,15 @@ If <em>yt-dlp</em> is installed that will be preferred over
 <p>The char to use for long opts.<br />
 <em>default:</em> -</p>
 </dd>
+<dt>$<strong>optstring</strong></dt>
+<dd>
+<p>The string of options to use for the <strong>getopts</strong>
+function.<br />
+It is highly unrecommended to change this variable, unless you know what
+you are doing.<br />
+<em>default:</em>
+ac:de:fhi:lmn:qrstu:xADHI:LS:T:W:<em>$long_opt_char</em>:</p>
+</dd>
 <dt>$<strong>YTFZF_CHECK_VARS_EXISTS</strong></dt>
 <dd>
 <p>Whether or not to check if variables in the environment already exist
@@ -1237,19 +1257,19 @@ Call info_wait_prompt_&lt;interface_name&gt;
 This function takes no arguments.
 
 display_text()
-Print text to stdandard out.
+Print text to standard out.
 
 
 This function takes an unlimited number of arguments to print.
 
 display_text_ext()
-Print text to stdandard out.
+Print text to standard out.
 
 
 This function takes an unlimited number of arguments to print.
 
 display_text_scripting()
-Print text to stdandard out.
+Print text to standard out.
 
 
 This function takes an unlimited number of arguments to print.
@@ -1319,6 +1339,13 @@ This function should set ytdl_pref
 
 This function takes all urls as separate arguments.
 
+on_open_url_handler_&lt;ext&gt;()
+This function is run when open_url_handler is called, but before the url handler is actually opened.
+
+
+This function takes an unlimited number of arguments, each argument is a url that was opened.
+
+
 close_url_handler_&lt;name&gt;
 &lt;name&gt; should be the name of the url handler with - replaced with _.
 
@@ -1328,7 +1355,7 @@ A function that happens after the url handler has finished playing.
 
 The point of this function is to clean up anything that the url handler did.
 
-after_close_url_handler
+after_close_url_handler_&lt;ext&gt;
 A function that happens after the url handler has finished playing, and after
 close_url_handler_&lt;name&gt;
 has happened.
@@ -1600,7 +1627,11 @@ thumbnail_video_info_text().</p>
 </blockquote>
 <p><em>scrape_next_page_&lt;scraper&gt;</em></p>
 <blockquote>
-<p>This function shall scrape more videos from &lt;scraper&gt;.</p>
+<p>This function shall scrape more videos from &lt;scraper&gt;.<br />
+In order for this function to be called properly with alt-p, or ctrl-p,
+the page it left off on must be written to
+${session_cache_dir}/&lt;scraper&gt;-current-page.<br />
+Where scraper is the name of the scraper with _ instead of -</p>
 <p>&lt;scraper&gt; should be the name put in the "scraper" attribute in
 VIDEO JSON FORMAT</p>
 <p>This function will happen if the user presses alt-p in fzf.</p>
@@ -1743,6 +1774,10 @@ modifying the default utility functions in ytfzf (which could break the
 script)</p>
 <p>To load an extension add <em>load_extension name-of-extension</em> to
 $YTFZF_CONFIG_FILE</p>
+<p>There are two automatically loaded extensions, <em>__ytfzf__</em> and
+<em>__ytfzf_multisearch__</em><br />
+__ytfzf_multisearch__ is only loaded if <strong>$multi_search</strong>
+is <em>1</em></p>
 <p>Functions for extensions, where &lt;ext&gt; is replaced with the name
 of the extension, and all - are replaced with _.</p>
 <dl>
@@ -1765,9 +1800,10 @@ arguments.</p>
 <p>Replace ext_name with the name of an extension (with - replaced with
 _). This function is the same as <strong>on_post_set_vars</strong></p>
 </dd>
-<dt>Runs for before the website is scraped, for every search query.</dt>
+<dt><strong>ext_on_search_&lt;ext&gt;</strong>()</dt>
 <dd>
-<p>This functon takes two arguments.</p>
+<p>Runs for before the website is scraped, for every search query. This
+function takes two arguments.</p>
 <dl>
 <dt><em>1</em></dt>
 <dd>
@@ -1779,27 +1815,40 @@ _). This function is the same as <strong>on_post_set_vars</strong></p>
 </dd>
 </dl>
 </dd>
+</dl>
+<dl>
 <dt><strong>post_scrape_&lt;ext&gt;</strong>()</dt>
 <dd>
 <p>Runs after scraping is complete. This function takes no
 arguments.</p>
 </dd>
+<dt><strong>on_init_search_&lt;ext&gt;</strong>()</dt>
+<dd>
+<p>Runs when the search is being initialized. This function takes one
+argument.</p>
+<dl>
+<dt><em>1</em></dt>
+<dd>
+<p>The search</p>
+</dd>
+</dl>
+</dd>
 </dl>
 <h1>UTILITY FUNCTIONS</h1>
 <p>A utility function is any function that can be used in
 <em>configuration files,</em> <em>extensions,</em> <em>thumbnail
-viweers,</em> <em>interfaces,</em> <em>search-names,</em></p>
+viewers,</em> <em>interfaces,</em> <em>search-names,</em></p>
 <dl>
 <dt><strong>refresh_inv_instances</strong>()</dt>
 <dd>
 <p>This function writes the response from
 "https://api.invidious.io/instances.json?sort_by=type,health,api" to
-$cache_dir/instacnes.json. This function takes no arguments.</p>
+$cache_dir/instances.json. This function takes no arguments.</p>
 </dd>
 <dt><strong>get_invidious_instances</strong>()</dt>
 <dd>
-<p>Ths function grabs invidious instances that have an api and prints
-them seperated by a new line. This function takes no arguments.</p>
+<p>This function grabs invidious instances that have an api and prints
+them separated by a new line. This function takes no arguments.</p>
 </dd>
 <dt><strong>run_interface</strong>()</dt>
 <dd>
@@ -1880,6 +1929,12 @@ stdout. This function takes two arguments.</p>
 this function through stdin. This function then prints the final string
 to stdout. This function takes no arguments.</p>
 </dd>
+<dt><strong>remove_quotes_on_var_value</strong>()</dt>
+<dd>
+<p>This function removes the leading and ending quotes from a string
+passed through stdin. This function prints the final string to stdout.
+This function takes no arguments</p>
+</dd>
 <dt><strong>do_an_event_function</strong>()</dt>
 <dd>
 <p>This function runs an event if it exists, then runs event_&lt;ext&gt;
@@ -1909,7 +1964,7 @@ takes an unlimited number of arguments.</p>
 </dd>
 <dt><em>...</em></dt>
 <dd>
-<p>The arguments to pass to tthe command.</p>
+<p>The arguments to pass to the command.</p>
 </dd>
 </dl>
 </dd>
@@ -1932,11 +1987,15 @@ function checks the following locations for the file to source.</p>
 <dd>
 
 </dd>
-</dl>
+<dt><em><strong>$YTFZF_CUSTOM_SCRAPERS_DIR</strong></em></dt>
+<dd>
+
 </dd>
 <dt><em><strong>$YTFZF_SYSTEM_ADDON_DIR/scrapers</strong></em></dt>
 <dd>
 
+</dd>
+</dl>
 </dd>
 </dl>
 <dl>
@@ -1973,7 +2032,7 @@ on each side.<br />
 After printing the value to stdout, this function sets the variable
 <strong>$KEY_VALUE</strong> to the value of the key.<br />
 This function exits with status code <em>0</em> if the value is not
-empty, and <em>1</em> if it is epmty.<br />
+empty, and <em>1</em> if it is empty.<br />
 This function takes three arguments.</p>
 <blockquote>
 <dl>
@@ -1987,7 +2046,7 @@ This function takes three arguments.</p>
 </dd>
 <dt><em>3 (optional)</em></dt>
 <dd>
-<p>The seperator that seperates each key_value pair. By default this is
+<p>The separator that separates each key_value pair. By default this is
 a space.</p>
 </dd>
 </dl>
@@ -1995,7 +2054,7 @@ a space.</p>
 <dl>
 <dt><strong>title_str</strong>()</dt>
 <dd>
-<p>Ths function capitalizes the first letter of a string, and prints it
+<p>This function capitalizes the first letter of a string, and prints it
 to stdout. This function takes one argument.</p>
 <dl>
 <dt><em>1</em></dt>
@@ -2153,7 +2212,7 @@ locations for the sort-name.</p>
 $YTFZF_SYSTEM_ADDON_DIR/sort-names</code></pre>
 <p>This function exits with status code <em>1</em> if the sort-name does
 not exist, otherwise it exits with the same status code as when the
-sort-nae was loaded. This function takes one argument.</p>
+sort-name was loaded. This function takes one argument.</p>
 <blockquote>
 <dl>
 <dt><em>1</em></dt>
@@ -2211,6 +2270,41 @@ $YTFZF_SYSTEM_ADDON_DIR</code></pre>
 <dt><em>1</em></dt>
 <dd>
 <p>The thumbnail viewer to load</p>
+</dd>
+</dl>
+</blockquote>
+<dl>
+<dt><strong>_get_request</strong>()</dt>
+<dd>
+<p>This function sends a request to a server and prints the response.
+This function takes Unlimited arguments.</p>
+<dl>
+<dt><em>1</em></dt>
+<dd>
+<p>The url to send a request to</p>
+</dd>
+<dt><em>...</em></dt>
+<dd>
+<p>Arguments to pass to <strong>curl(1)</strong></p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl>
+<dt><strong>_get_real_channel_link</strong>()</dt>
+<dd>
+<p>This function converts a youtube channel link in the form of</p>
+</dd>
+</dl>
+<pre><code>@user
+https://www.youtube.com/user/&lt;channel-name&gt;
+https://www.youtube.com/c/&lt;channel-name&gt;</code></pre>
+<p>This function takes one argument.</p>
+<blockquote>
+<dl>
+<dt><em>1</em></dt>
+<dd>
+<p>The link to convert</p>
 </dd>
 </dl>
 </blockquote>
