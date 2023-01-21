@@ -19,6 +19,51 @@ using mpv/youtube-dl.</p>
 </dl>
 </blockquote>
 <p>Addon scrapers may have more or less search operators</p>
+<h1>SHORTCUTS</h1>
+<p>These shortcuts will apply in any menu that supports it.<br />
+The only menu that currently supports it is fzf.<br />
+Shortcuts starting with alt, will exit the menu, shortcuts starting with
+ctrl will not.<br />
+To change any of the defaults set the corresponding variable in your
+configuration file.</p>
+<dl>
+<dt><strong>download</strong></dt>
+<dd>
+<p>alt-d (download_shortcut)</p>
+</dd>
+<dt><strong>watch video</strong></dt>
+<dd>
+<p>alt-v (video_shortcut)</p>
+</dd>
+<dt><strong>audio only</strong></dt>
+<dd>
+<p>alt-m (audio_shortcut)</p>
+</dd>
+<dt><strong>detatch</strong></dt>
+<dd>
+<p>alt-e (detach_shortcut)</p>
+</dd>
+<dt><strong>print link</strong></dt>
+<dd>
+<p>alt-l (print_link_shortcut)</p>
+</dd>
+<dt><strong>show formats</strong></dt>
+<dd>
+<p>alt-f (show_formats_shortcut)</p>
+</dd>
+<dt><strong>show all info</strong></dt>
+<dd>
+<p>alt-i (info_shortcut)</p>
+</dd>
+<dt><strong>new search</strong></dt>
+<dd>
+<p>alt-s (search_again_shortcut)</p>
+</dd>
+<dt><strong>scrape next page</strong></dt>
+<dd>
+<p>ctrl-p (next_page_action_shortcut)</p>
+</dd>
+</dl>
 <h1>OPTIONS</h1>
 <p>Information</p>
 <blockquote>
@@ -103,7 +148,8 @@ the config file with <strong>is_detach</strong>.</p>
 <dt><strong>-u</strong>, <strong>--url-handler=handler</strong></dt>
 <dd>
 <p>The function/program to use as a url handler. This can also be set in
-the config file with <strong>url_handler</strong>.</p>
+the config file by adding <strong>load_url_handler</strong>
+&lt;handler&gt;<strong>.</strong></p>
 </dd>
 <dt><strong>-I</strong><em> option</em></dt>
 <dd>
@@ -225,7 +271,7 @@ Options:</p>
 <p>This can also be changed in the config file with
 <strong>fzf_preview_side</strong>.</p>
 <dl>
-<dt><strong>--thumb-viewer=program</strong></dt>
+<dt><strong>-T</strong>, <strong>--thumb-viewer=program</strong></dt>
 <dd>
 <p>Use program for displaying thumbnails.<br />
 Built-in programs:</p>
@@ -254,6 +300,11 @@ Built-in programs:</p>
 <dd>
 <p>Only works on the sway wayland compositor.</p>
 </dd>
+<dt><em>swayimg-hyprland</em></dt>
+<dd>
+<p>Only works on the hyprland compositor. Uses swayimg to render an
+image.</p>
+</dd>
 <dt><em>&lt;custom&gt;</em></dt>
 <dd>
 <p>Additional viewers can be put into $YTFZF_THUMBNAIL_VIEWERS_DIR.</p>
@@ -261,8 +312,9 @@ Built-in programs:</p>
 </dl>
 </dd>
 </dl>
-<p>This can also be changed in the config file with
-<strong>thumbnail_viewer</strong>.</p>
+<p>This can also be changed in the config file by adding<br />
+<strong>load_thumbnail_viewer</strong>
+&lt;viewer&gt;<strong>.</strong></p>
 <dl>
 <dt><strong>-D</strong>, <strong>--external-menu</strong></dt>
 <dd>
@@ -273,8 +325,9 @@ This can also be set in the config file with
 <dt><strong>-i</strong>, <strong>--interface=interface</strong></dt>
 <dd>
 <p>Use a custom interface script, which would be in
-$YTFZF_CUSTOM_INTERFACES_DIR. This can also be set in the config file
-with <strong>interface</strong>.</p>
+$YTFZF_CUSTOM_INTERFACES_DIR. This can also be set in the config file by
+adding <strong>load_interface</strong>
+&lt;interface&gt;<strong>.</strong></p>
 </dd>
 <dt><strong>--sort</strong></dt>
 <dd>
@@ -642,8 +695,7 @@ options:</p>
 </dd>
 </dl>
 </dd>
-<dt><strong>-T</strong><em>,
-</em><strong>--thumbnail-quality=</strong><em>quality</em></dt>
+<dt><strong>--thumbnail-quality=</strong><em>quality</em></dt>
 <dd>
 <p>Select the quality of the thumbnails. Available options:</p>
 <dl>
@@ -786,6 +838,12 @@ config file with <strong>search_source=hist</strong>.</p>
 <p>Used internally to use the function arguments passed to the function
 as the source.</p>
 </dd>
+<dt>&lt;custom&gt;</dt>
+<dd>
+<p>A custom search source may be used if a function called
+get_search_from_&lt;source&gt; exists. The function must set the _search
+variable to a search.</p>
+</dd>
 </dl>
 </dd>
 <dt><strong>-x</strong>,
@@ -838,12 +896,12 @@ modifying the config file. See <strong>ytfzf</strong>(5) for more
 information.</p>
 <h1>ADDONS</h1>
 <p>There are a few types of addons,<br />
-<strong>interfaces (--interface)</strong><br />
-<strong>scrapers (-c)</strong><br />
+<strong>interfaces (-i, --interface)</strong><br />
+<strong>scrapers (-c, --scrape)</strong><br />
 <strong>sort-names (--sort-name)</strong><br />
-<strong>thumbnail-viewers (--thumb-viewer)</strong><br />
-<strong>url-handlers (--url_handler)</strong><br />
-<strong>extensions (--ext)</strong></p>
+<strong>thumbnail-viewers (-T, --thumb-viewer)</strong><br />
+<strong>url-handlers (-u, --url_handler)</strong><br />
+<strong>extensions (-e, --ext)</strong></p>
 <p>To install an addon, place the addon in
 <em>$YTFZF_SYSTEM_ADDON_DIR/&lt;addon-type&gt;/addon-name</em></p>
 <p>To use an addon, use one of the options listed above, or add<br />
@@ -944,6 +1002,12 @@ depending on how you installed ytfzf.</p>
 <p>Whether or not to check if variables are set in the environment
 before setting default values. The default is <em>1</em></p>
 </dd>
+<dt><strong>$YTFZF_TEMP_DIR</strong></dt>
+<dd>
+<p>The temporary directory The default is is
+<em>$TMPDIR/ytfzf-$user-id.</em><br />
+If $TMPDIR is not defined it will use /tmp</p>
+</dd>
 </dl>
 <h1>FILES</h1>
 <dl>
@@ -962,9 +1026,11 @@ also be used as the config in submenus</p>
 </dd>
 </dl>
 <h1>CACHE</h1>
-<p>Each instance of ytfzf has its own directory in $cache_dir.<br />
-The structure of $cache_dir looks like this: (&lt;&gt; represents a
-placeholder, ? means optional)</p>
+<p>Each instance of ytfzf has its own directory in $YTFZF_TEMP_DIR, if
+$keep_cache is enabled, it uses $cache_dir instead.<br />
+The structure of each instance folder looks like this: (&lt;&gt;
+represents a placeholder, ? means optional)<br />
+If an addon scraper is used, it may use undocumented files.</p>
 <blockquote>
 <pre><code>$cache_dir
 | -- watch_hist
@@ -973,11 +1039,12 @@ placeholder, ? means optional)</p>
 |  | -- post-scrape
 |  | -- &lt;submenu-search&gt;-&lt;submenu-pid&gt;?
 |  | -- thumbnails?
+|  | -- environment
 |  | -- tmp
 |  |  | -- curl_config
 |  |  | -- &lt;scrape&gt;.html
 |  |  | -- &lt;scrape&gt;.json
-|  |  | -- &lt;scrape&gt;.json.final
+|  |  | -- &lt;scrape&gt;.json.final?
 |  |  | -- menu_keypress
 |  |  | -- all-ids.list
 |  |  | -- downloaded-ids.list
@@ -987,7 +1054,7 @@ placeholder, ? means optional)</p>
 <p>An explanation of each directory/file:</p>
 <blockquote>
 <dl>
-<dt><em>searches.lsit</em></dt>
+<dt><em>searches.list</em></dt>
 <dd>
 <p>A list of all searches<br />
 If --multi-search is enabled, each search is separated by a new line</p>
@@ -1015,6 +1082,11 @@ selected).</p>
 <dt><em>thumbnails</em></dt>
 <dd>
 <p>Stores the thumbnails for the instance (only with -t).</p>
+</dd>
+<dt><em>environment</em></dt>
+<dd>
+<p>Every variable that is set and it's value, in that instance of
+ytfzf</p>
 </dd>
 <dt><em>tmp</em></dt>
 <dd>
@@ -1072,7 +1144,8 @@ format.</p>
 <em>&lt;</em>https://github.com/pystardust/ytfzf/issues<em>&gt;</em></p>
 <h1>SEE ALSO</h1>
 <p><strong>ytfzf</strong>(5) <strong>youtube-dl</strong>(1),
-<strong>fzf</strong>(1) <strong>dmenu</strong>(1)</p>
+<strong>mpv</strong>(1) <strong>fzf</strong>(1)
+<strong>dmenu</strong>(1)</p>
 <h1>COPYRIGHT</h1>
 <p><strong>ytfzf</strong> is free software: you can redistribute it
 and/or modify it under the terms of the <em>GNU General Public License
