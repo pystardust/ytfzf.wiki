@@ -292,10 +292,6 @@ Built-in programs:</p>
 <dd>
 <p>Similar to imv.</p>
 </dd>
-<dt><em>kitty</em></dt>
-<dd>
-<p>For the kitty terminal.</p>
-</dd>
 <dt><em>swayimg</em></dt>
 <dd>
 <p>Only works on the sway wayland compositor.</p>
@@ -331,7 +327,8 @@ adding <strong>load_interface</strong>
 </dd>
 <dt><strong>--sort</strong></dt>
 <dd>
-<p>Sorts videos (after scraping) by upload date.</p>
+<p>Sorts videos (after scraping) by upload date. This can also be set in
+the config file by adding <strong>is_sort</strong>.</p>
 </dd>
 <dt><strong>--sort-name=name</strong></dt>
 <dd>
@@ -351,7 +348,11 @@ This can also be set in the config file with
 <dd>
 <p>Whether or not to disable the back button in submenus.<br />
 This can also be set in the config file with
-<strong>enable_back_button</strong>.</p>
+<strong>enable_back_button</strong>. <strong>--disable-actions</strong>
+Whether or not to disable actions such as submenus and the back
+button.<br />
+This can also be set in the config file with
+<strong>enable_actions</strong>.</p>
 </dd>
 <dt><strong>--disable-submenus</strong></dt>
 <dd>
