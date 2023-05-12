@@ -64,16 +64,6 @@ funky things could happen<br />
 <p>The file to write search history to if $enable_search_hist is 1<br />
 <em>default:</em> $cache_dir/search_hist</p>
 </dd>
-<dt>$<strong>ytfzf_selected_urls</strong></dt>
-<dd>
-<p>The file to store the ids of selected video(s) in.<br />
-<em>default:</em> $cache_dir/urls</p>
-</dd>
-<dt>$<strong>ytfzf_video_json_file</strong></dt>
-<dd>
-<p>The file to store the json data of scraped videos.<br />
-<em>default:</em> $cache_dir/videos_json</p>
-</dd>
 </dl>
 </blockquote>
 <p>How to play the selected videos.</p>
@@ -250,6 +240,24 @@ It is recommended to not use this variable directly, instead use
 <strong>load_thumbnail_viewer viewer</strong><br />
 Valid options:</p>
 <dl>
+<dt><em>sixel</em></dt>
+<dd>
+
+</dd>
+<dt><em>iterm2</em></dt>
+<dd>
+
+</dd>
+<dt><em>kitty</em></dt>
+<dd>
+
+</dd>
+</dl>
+<dl>
+<dt><em>ueberzug</em></dt>
+<dd>
+
+</dd>
 <dt><em>chafa</em></dt>
 <dd>
 
@@ -278,10 +286,6 @@ Works well with tiling window managers.</p>
 <dt><em>imv</em></dt>
 <dd>
 <p>Similar to mpv, but is a dedicated image viewer</p>
-</dd>
-<dt><em>kitty</em></dt>
-<dd>
-<p>For the kitty terminal.</p>
 </dd>
 <dt><em>swayimg</em></dt>
 <dd>
@@ -323,6 +327,12 @@ images.</p>
 <p>Whether or not to enable submenus,<br />
 A submenu is a menu that appears after a playlist or channel is
 selected. (Currently only supported with youtube/invidious scraper)
+<em>default:</em> 1</p>
+</dd>
+<dt>$<strong>enable_actions</strong></dt>
+<dd>
+<p>Whether or not to enable actions such as submenus, and the back
+button.<br />
 <em>default:</em> 1</p>
 </dd>
 <dt><strong>$</strong>keep_vars</dt>
@@ -1178,15 +1188,6 @@ This function is called if ytfzf is started without a search. (and is using the 
 
 This function takes no arguments.
 
-search_prompt_scripting()
-This function asks the user to make a search query, and sets the variable $_search to the query.
-
-
-This function is called if ytfzf is started without a search. (and is using the -r, -a, or -A flag)
-
-
-This function takes no arguments.
-
 quick_menu()
 This function should take user input and echo it back
 
@@ -1217,21 +1218,6 @@ This function takes 1 argument, and takes input from stdin
 
 stdin: the items to choose from (separated by new lines)
 
-quick_menu_scripting()
-This function should do the same thing as quick_menu()
-
-
-This function is called when quick_menu() would be called, but when -a, -r, or -A is enabled.
-
-
-This function takes 1 argument, and takes input from stdin
-
-
-1: The prompt to use.
-
-
-stdin: the items to choose from (separated by new lines)
-
 info_wait_prompt()
 The prompt to use when info_wait is enabled.
 
@@ -1240,12 +1226,6 @@ This function takes no arguments.
 
 info_wait_prompt_ext()
 Same as info_wait_prompt() when -D is used.
-
-
-This function takes no arguments.
-
-info_wait_prompt_scripting()
-Same as info_wait_prompt() when -S, -a, or -A is used.
 
 
 This function takes no arguments.
@@ -1263,12 +1243,6 @@ Print text to standard out.
 This function takes an unlimited number of arguments to print.
 
 display_text_ext()
-Print text to standard out.
-
-
-This function takes an unlimited number of arguments to print.
-
-display_text_scripting()
 Print text to standard out.
 
 
@@ -1497,6 +1471,12 @@ This function takes no arguments.</p>
 <dd>
 <p>This function is called when the script is cleaning up files from the
 search, or when the script exits.<br />
+This function takes no arguments.</p>
+</dd>
+<dt><strong>usage</strong>()</dt>
+<dd>
+<p>This function calls the print_help_&lt;ext&gt; for each loaded
+extension.<br />
 This function takes no arguments.</p>
 </dd>
 <dt><strong>handle_custom_keypresses</strong>()</dt>
@@ -1772,6 +1752,11 @@ $YTFZF_SYSTEM_ADDON_DIR/extensions</p>
 <p>An extension can do anything a config file can, this includes
 modifying the default utility functions in ytfzf (which could break the
 script)</p>
+<p>Extensions will be given a variable called
+<strong>$__loaded_path</strong> which is the full path to the extension
+that is loaded.<br />
+This is helpful when needing to determine the current runtime path for
+the extension.</p>
 <p>To load an extension add <em>load_extension name-of-extension</em> to
 $YTFZF_CONFIG_FILE</p>
 <p>There are two automatically loaded extensions, <em>__ytfzf__</em> and
@@ -1849,6 +1834,11 @@ $cache_dir/instances.json. This function takes no arguments.</p>
 <dd>
 <p>This function grabs invidious instances that have an api and prints
 them separated by a new line. This function takes no arguments.</p>
+</dd>
+<dt><strong>create_sorted_video_data</strong>()</dt>
+<dd>
+<p>This function prints a sorted jsonl string of the scraped videos that
+can be used in an interface This function takes no arguments.</p>
 </dd>
 <dt><strong>run_interface</strong>()</dt>
 <dd>
@@ -2201,6 +2191,19 @@ loaded. This function takes one argument.</p>
 </dd>
 </dl>
 </blockquote>
+<dl>
+<dt><strong>extension_is_loaded</strong>()</dt>
+<dd>
+<p>This function checks if an extension is loaded. This function takes
+one argument.</p>
+<dl>
+<dt><em>1</em></dt>
+<dd>
+<p>The extension to check</p>
+</dd>
+</dl>
+</dd>
+</dl>
 <dl>
 <dt><strong>load_sort_name</strong>()</dt>
 <dd>
